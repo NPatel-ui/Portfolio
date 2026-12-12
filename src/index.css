@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+:root {
+  /* Palette */
+  --bg-deep: #07080D;
+  --bg-charcoal: #12141B;
+  --navy-top: #0B1330;
+  --navy-bottom: #101C4A;
+  --burgundy: #5A1426;
+  --cream: #F3E9DC;
+  --amber: #FFB45A;
+  --orange: #F28C28;
+  --sticky-yellow: #F3D66B;
+
+  /* Single light source (brass desk lamp, upper-left of monitor) */
+  --light-x: 31.8%;
+  --light-y: 27.5%;
+  --shadow-x: 10px;
+  --shadow-y: 14px;
+  --rim-warm: rgba(255, 180, 90, 0.22);
+  --specular-angle: 132deg;
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-gold: rgba(255, 180, 90, 0.45);
+
+  /* Curvy shape language tokens */
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* Spacing scale (4/8/12/16/24/32/48/64/96) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100svh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-deep);
+    color: #ffffff;
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pre-rendered 256x256 noise PNG tile (~3% opacity, replaces SVG feTurbulence) */
+.film-grain-tile {
+  background-image: url('/assets/noise-256.png');
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.75;
+}
+
+/* Material 1: Paper (cream) — fiber grain, edge darkening, warm highlight from upper-left */
+.mat-paper {
+  background-color: #EFE3D0;
+  background-image:
+    url('/assets/noise-256.png'),
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.55), transparent 58%),
+    linear-gradient(135deg, #F7F0E6 0%, #EAE0CE 62%, #E2D3BC 100%);
+  background-size: 256px 256px, 100% 100%, 100% 100%;
+  color: #1A1715;
+  box-shadow:
+    inset 0 0 28px rgba(45, 28, 14, 0.11),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Material 2: Cloth Hardcover (burgundy / navy) — woven PNG + gold foil frame */
+.mat-cloth-burgundy {
+  background-color: #5A1426;
+  background-image:
+    url('/assets/weave-128.png'),
+    linear-gradient(var(--specular-angle), #741B32 0%, #5A1426 52%, #3B0B17 100%);
+  background-size: 128px 128px, 100% 100%;
+  box-shadow:
+    inset 2px 0 10px rgba(255, 180, 90, 0.18),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35),
+    var(--shadow-x) var(--shadow-y) 28px rgba(0, 0, 0, 0.55);
+}
+
+.mat-cloth-navy {
+  background-color: #0B1330;
+  background-image:
+    url('/assets/weave-128.png'),
+    linear-gradient(var(--specular-angle), #142254 0%, #0B1330 58%, #070B1E 100%);
+  background-size: 128px 128px, 100% 100%;
+  box-shadow:
+    inset 2px 0 10px rgba(255, 180, 90, 0.16),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.4),
+    var(--shadow-x) var(--shadow-y) 28px rgba(0, 0, 0, 0.55);
+}
+
+.gold-foil-frame {
+  position: relative;
+  border: 1px solid rgba(255, 180, 90, 0.52);
+  overflow: hidden;
+}
+
+.gold-foil-frame::after {
+  content: '';
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 224, 168, 0.18) 49%,
+    rgba(255, 180, 90, 0.06) 54%,
+    transparent 64%
+  );
+  transform: translateX(-35%);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .gold-foil-frame::after,
+.group:focus-visible .gold-foil-frame::after {
+  transform: translateX(35%);
+}
+
+/* Material 3: Glass Screen (dark navy) — inner lamp glow, bevel, subtle reflection */
+.mat-glass-screen {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 180, 90, 0.08), transparent 46%),
+    linear-gradient(145deg, #0D173A 0%, #09112A 58%, #070B18 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    var(--shadow-x) var(--shadow-y) 28px rgba(0, 0, 0, 0.52);
+}
+
+/* 3D Book utilities (no ancestor filter/opacity allowed) */
+.book-perspective {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-cover-radius {
+  border-radius: 6px 14px 14px 6px;
+}
+
+.book-cover-inner-radius {
+  border-radius: 14px 6px 6px 14px;
+}
+
+/* Only gradient text allowed: Journey year numerals */
+.year-numeral {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3E9DC 72%, rgba(243, 233, 220, 0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes boot-line {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lamp-breath {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.animate-lamp-breath {
+  animation: lamp-breath 5.5s ease-in-out infinite;
+}
+
+.anim-paused {
+  animation-play-state: paused !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
